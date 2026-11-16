@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Controller Settings
+Icon=local.games.PadSettings
+Exec=steam steam://rungameid/15040328390852739072
+StartupWMClass=local.games.PadSettings
+NoDisplay=true

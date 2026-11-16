@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=WWE 2K Battlegrounds
+Comment=Started from Steam; this entry only gives the window its dock icon
+Icon=wwe-2k-battlegrounds
+Exec=steam steam://rungameid/9414040285291216896
+StartupWMClass=wweplaygrounds-win64-shipping.exe
+StartupNotify=false
+NoDisplay=true

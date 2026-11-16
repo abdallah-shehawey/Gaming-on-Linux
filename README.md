@@ -19,6 +19,19 @@ The video walks through all of this step by step (it is also the file
 > `./1-install-programs.sh` → `./2-performance-fix.sh` (then restart) → `./3-setup.sh`
 > Then, for each game: `./4-add-game.sh`
 
+## Game-specific setups
+
+The [games/ guide](games/README.md) adds launchers, Steam artwork, settings
+presets and troubleshooting for **PES 2021, PES 2019, Blur and WWE 2K
+Battlegrounds**, plus controller mapping, rumble and performance notes.
+It includes `games/install.sh`, a read-only `games/check.sh`, and
+[instructions for an AI assistant](games/AI-PROMPT.md).
+
+These are reference profiles from a Fedora / GNOME / Intel i7-12700H /
+NVIDIA laptop. Read their [compatibility notes](games/README.md#compatibility)
+before installing them. The numbered steps below remain the starting point
+for other games and machines.
+
 ---
 
 ## Contents
@@ -302,6 +315,29 @@ the game's `.exe`, name it **game-options.sh**, and remove the `#` in front of t
   for the real game.
 - **The game shows Xbox buttons:** normal. A = cross ✕, B = circle ○, X = square □, Y = triangle △.
 - **Online / anti-cheat games:** many games with anti-cheat don't run on Linux at all.
+
+### Inspect or repair a Steam shortcut
+
+The shared helper can update an existing shortcut without changing its appid,
+collections or play history. With Steam fully closed:
+
+```bash
+python3 -I files/steam/add-game.py add --name "My Game" --exe "/path/Game.exe"
+```
+
+Optional flags: `--launcher /path/play-game.sh` for a custom executable Linux
+launcher, `--wmclass name.exe` for a different game window class,
+`--desktop-id game-name`, `--icon-name game-name`, and
+`--cover`, `--wide`, `--hero`, `--logo`, `--icon` for pictures.
+Without `--launcher`, it keeps using the generic `common/play.sh`.
+
+```bash
+python3 -I files/steam/add-game.py show   # JSON per shortcut; read-only, works with Steam open
+```
+
+The output includes the target, launch options, overlay, Steam Input setting
+and which artwork files exist. `GAMES_DIR=/path/to/Games` selects the same games
+folder as the numbered setup scripts.
 
 ## Controller Settings
 

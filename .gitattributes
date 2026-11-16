@@ -1,0 +1,3 @@
+# Keep the native line endings when installing these Windows game presets.
+games/blur/settings/settings.xml text eol=crlf
+games/wwe-2k-battlegrounds/settings/GameUserSettings.ini text eol=crlf

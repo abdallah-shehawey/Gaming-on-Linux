@@ -1,0 +1,31 @@
+name: Validate scripts
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shell syntax
+        run: |
+          while IFS= read -r -d '' file; do
+            bash -n "$file" || exit 1
+          done < <(find . -type f -name '*.sh' -not -path './.git/*' -print0)
+      - name: Check Python syntax
+        run: |
+          python3 - <<'PY'
+          import ast
+          from pathlib import Path
+          for path in Path('.').rglob('*.py'):
+              ast.parse(path.read_text(), filename=str(path))
+          PY
+      - name: Check rumble booster C source
+        run: gcc -fsyntax-only -Wall -Wextra games/common/rumble-boost/rumble-boost.c
+      - name: Test Steam shortcuts and PES settings in temporary directories
+        run: python3 -m unittest discover -s tests -v

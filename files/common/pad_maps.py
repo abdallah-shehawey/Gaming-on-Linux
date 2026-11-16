@@ -448,7 +448,7 @@ class SDL:
         return shape
 
 
-def resolve(sdl):
+def resolve(sdl, remember=True):
     """Each connected pad type once, with the map SDL (and so Wine) gives it."""
     pads, seen = [], set()
     for jid in sdl.joysticks():
@@ -465,7 +465,8 @@ def resolve(sdl):
                 continue
             pad['mapping'] = f"{pad['guid']},{pad['name'].replace(',', ' ')},{guess(*shape)}"
             pad['source'] = 'guessed for %d axes, %d hats, %d buttons' % shape
-            remember_guess(pad['mapping'])
+            if remember:
+                remember_guess(pad['mapping'])
         # Pin the map to this pad's exact GUID so nothing else outranks it
         pad['mapping'] = pad['guid'] + pad['mapping'][pad['mapping'].index(','):]
         pads.append(pad)
@@ -483,7 +484,7 @@ def main():
     try:
         sdl = SDL()
         paths = [sdl.info(j)['path'] for j in sdl.joysticks()]
-        pads = resolve(sdl)
+        pads = resolve(sdl, remember=not as_json)
         sdl.lib.SDL_Quit()
     except Exception as e:  # keep the games playable with the static map
         log(f'SDL check failed ({e}), using the static map')

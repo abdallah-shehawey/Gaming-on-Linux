@@ -33,12 +33,12 @@ fi
 if [[ ! -f $PREFIX/system.reg ]]; then
     info "making a new one (a minute)..."
     # mscoree/mshtml off: no Mono / Gecko download prompts; games rarely need them
-    WINEPREFIX="$PREFIX" WINEARCH=win64 WINEDLLOVERRIDES="mscoree=;mshtml=" WINEDEBUG=-all \
+    WINEPREFIX="$PREFIX" WINEARCH=win64 WINEDLLOVERRIDES="mscoree=;mshtml=;winemenubuilder.exe=d" WINEDEBUG=-all \
         timeout 600 wineboot -i >/dev/null 2>&1
     WINEPREFIX="$PREFIX" timeout 120 wineserver -w 2>/dev/null
     [[ -f $PREFIX/system.reg ]] || fail "Wine could not make its setup. Run: wineboot -i  and look at the message."
 fi
-w() { WINEPREFIX="$PREFIX" WINEDEBUG=-all wine "$@" >/dev/null 2>&1; }
+w() { WINEPREFIX="$PREFIX" WINEDEBUG=-all WINEDLLOVERRIDES="winemenubuilder.exe=d" wine "$@" >/dev/null 2>&1; }
 # No Windows menu entries or file links from Wine
 w reg add 'HKCU\Software\Wine\DllOverrides' /v winemenubuilder.exe /d '' /f
 # DXVK: the same files Steam's Proton uses, for 64-bit and 32-bit games

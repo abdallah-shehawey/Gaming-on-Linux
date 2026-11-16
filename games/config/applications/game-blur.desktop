@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Blur
+Comment=Started from Steam; this entry only gives the window its dock icon
+Icon=blur-game
+Exec=steam steam://rungameid/12775899620970594304
+StartupWMClass=blur.exe
+StartupNotify=false
+NoDisplay=true
