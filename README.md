@@ -18,6 +18,9 @@ The video walks through all of this step by step (it is also the file
 > **Short version:** open a Terminal in this folder and run, in order:
 > `./1-install-programs.sh` → `./2-performance-fix.sh` (then restart) → `./3-setup.sh`
 > Then, for each game: `./4-add-game.sh`
+>
+> **Or let an AI do it:** paste the message from [Set it up with an AI](#set-it-up-with-an-ai)
+> into Claude Code or any AI assistant that can run commands.
 
 ## Game-specific setups
 
@@ -32,25 +35,34 @@ NVIDIA laptop. Read their [compatibility notes](games/README.md#compatibility)
 before installing them. The numbered steps below remain the starting point
 for other games and machines.
 
+Per game: [eFootball PES 2021](games/pes-2021/README.md) ·
+[PES 2019](games/pes-2019/README.md) · [Blur](games/blur/README.md) ·
+[WWE 2K Battlegrounds](games/wwe-2k-battlegrounds/README.md). Shared:
+[controllers](games/controllers/README.md) · [performance](games/performance/README.md).
+Even with other games these are worth a look when one misbehaves: stutter from
+split locks, a white screen because DXVK hides an NVIDIA card, a crash inside
+one of Wine's DLLs, or a launcher that exits at once show up in many games.
+
 ---
 
 ## Contents
 
 1. [Download](#download)
-2. [What you need](#what-you-need)
-3. [Start clean](#start-clean)
-4. [Open a Terminal in the folder](#open-a-terminal-in-the-folder)
-5. [Step 1: Programs](#step-1-programs)
-6. [Step 2: Performance fix](#step-2-performance-fix)
-7. [Step 3: Shared setup (once)](#step-3-shared-setup-once)
-8. [Step 4: Add a game to Steam (per game)](#step-4-add-a-game-to-steam-per-game)
-9. [If a game needs something extra](#if-a-game-needs-something-extra)
-10. [Controller Settings](#controller-settings)
-11. [What happens on its own while you play](#what-happens-on-its-own-while-you-play)
-12. [If something doesn't work](#if-something-doesnt-work)
-13. [Where everything comes from](#where-everything-comes-from)
-14. [Where things go](#where-things-go)
-15. [Remove it all](#remove-it-all)
+2. [Set it up with an AI](#set-it-up-with-an-ai)
+3. [What you need](#what-you-need)
+4. [Start clean](#start-clean)
+5. [Open a Terminal in the folder](#open-a-terminal-in-the-folder)
+6. [Step 1: Programs](#step-1-programs)
+7. [Step 2: Performance fix](#step-2-performance-fix)
+8. [Step 3: Shared setup (once)](#step-3-shared-setup-once)
+9. [Step 4: Add a game to Steam (per game)](#step-4-add-a-game-to-steam-per-game)
+10. [If a game needs something extra](#if-a-game-needs-something-extra)
+11. [Controller Settings](#controller-settings)
+12. [What happens on its own while you play](#what-happens-on-its-own-while-you-play)
+13. [If something doesn't work](#if-something-doesnt-work)
+14. [Where everything comes from](#where-everything-comes-from)
+15. [Where things go](#where-things-go)
+16. [Remove it all](#remove-it-all)
 
 ---
 
@@ -67,6 +79,30 @@ git clone https://github.com/abdallah-shehawey/Gaming-on-Linux.git
 
 > If a script says `Permission denied`: open a Terminal in the folder, type `chmod +x *.sh`,
 > press Enter, and try again.
+
+## Set it up with an AI
+
+Instead of running the steps yourself, you can let an AI assistant that runs commands on
+your computer (Claude Code, Cursor, Copilot agent, Gemini CLI, ...) do them. Open it in this
+folder and paste:
+
+```text
+Read AI-PROMPT.md in the Gaming-on-Linux repository and follow it exactly
+(https://github.com/abdallah-shehawey/Gaming-on-Linux; clone it if it is not
+on this computer yet). Goal: my Windows games start from the Steam library
+with Play, run smoothly, and all my controllers work. Ask me before anything
+that needs my password, downloads something, or deletes something.
+```
+
+For one game, add: `Only set up <game name>; its folder is <path>.`
+
+The AI reads [AI-PROMPT.md](AI-PROMPT.md): the rules it has to follow, what every script does
+and asks, the check after each step, and a table of known problems with their fixes. It
+never types your password: for steps 1 and 2 it asks you to run the script yourself (or
+gives you the exact command), and it asks before it downloads or deletes anything.
+
+**For the four games in [games/](games/)** the message is a different one; it is in
+[games/README.md](games/README.md#use-with-an-ai-assistant).
 
 ## What you need
 
@@ -379,6 +415,10 @@ PS2 pad adapter).
 5. **The game is slow:** make sure step 2 is working (`check.sh`), that you restarted, and that
    the laptop is plugged in.
 6. **The game closes right away:** `./fix-game.sh` → 1 (Visual C++), then 3 (DirectX).
+7. **Or let an AI look into it:** [Set it up with an AI](#set-it-up-with-an-ai). The
+   troubleshooting tables in [AI-PROMPT.md](AI-PROMPT.md#6-when-a-game-needs-more) and
+   [games/AI-PROMPT.md](games/AI-PROMPT.md#9-troubleshooting-symptom--cause--fix) list the
+   problems already met and how each was fixed.
 
 ## Where everything comes from
 
@@ -416,6 +456,8 @@ PS2 pad adapter).
 | `check.sh` | Shows what is ready and what is missing |
 | `uninstall.sh` | Undoes steps 3 and 4 |
 | `files/` | What the scripts put in place (don't change anything in it) |
+| `AI-PROMPT.md` | Instructions for an AI assistant to do these steps for you |
+| `games/` | The four game profiles, with their own AI instructions, installer and checker |
 | `How to Play - Setup Guide.mp4` | The video |
 | `README.md` | This guide |
 | `README-ar.md` / `README-ar.pdf` | The same guide in Arabic |
